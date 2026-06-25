@@ -46,12 +46,12 @@ def listar_por_raza(personajes: list) -> None:
 
 def modificar_personaje(personajes: list) -> None:
     """
-    Pide el nombre de un personaje, y si lo encuentra en la lista,
-    permite modificar uno de sus datos.
+    Busca un personaje por nombre y permite modificar uno de sus datos.
 
-    Parámetro: personajes (lista de diccionarios) con todos los personajes.
+    Parámetro:
+    personajes (list): lista de diccionarios con personajes.
 
-    No devuelve nada, modifica directamente el diccionario encontrado.
+    No devuelve nada. Modifica directamente el diccionario encontrado.
     """
 
     nombre_buscar = input("Ingrese el nombre del personaje a modificar: ")
@@ -60,72 +60,90 @@ def modificar_personaje(personajes: list) -> None:
 
     for personaje in personajes:
 
-        if encontrado == False and personaje["nombre"].lower() == nombre_buscar.lower():
+        if personaje["nombre"].lower() == nombre_buscar.lower():
 
             encontrado = True
 
             print("Personaje encontrado")
             print(personaje)
 
-            dato = input("¿Qué dato desea modificar?: ")
+            dato = input("Dato a modificar (nombre/raza/nivel de poder/planeta/edad/alineacion): ")
 
-            if dato == "transformaciones" or dato == "tecnicas":
 
-                print("Ese dato no se puede modificar desde esta opción")
+            if dato == "nombre":
 
-            elif dato in personaje:
+                personaje["nombre"] = input("Ingrese nuevo nombre: ")
 
-                nuevo_valor = input("Ingrese el nuevo valor: ")
 
-                # Si el dato es numerico, lo convertimos a numero.
-                # Si no, lo dejamos como texto.
-                if dato == "edad" or dato == "nivel_poder":
+            elif dato == "raza":
 
-                    nuevo_valor = int(nuevo_valor)
+                personaje["raza"] = input("Ingrese nueva raza: ")
 
-                personaje[dato] = nuevo_valor
 
-                print("Modificación realizada correctamente")
+            elif dato == "nivel de poder":
+
+                personaje["nivel_poder"] = int(input("Ingrese nuevo nivel de poder: "))
+
+
+            elif dato == "planeta":
+
+                personaje["planeta"] = input("Ingrese nuevo planeta: ")
+
+
+            elif dato == "edad":
+
+                personaje["edad"] = int(input("Ingrese nueva edad: "))
+
+
+            elif dato == "alineacion":
+
+                personaje["alineacion"] = input("Ingrese nueva alineacion: ")
+
 
             else:
 
-                print("Ese dato no existe")
+                print("Dato incorrecto")
+
+
+            print("Modificación realizada correctamente")
+
+            break
+
 
     if encontrado == False:
 
         print("No se encontró el personaje")
+
 
     return None
 
 
 def eliminar_personaje(personajes: list) -> None:
     """
-    Pide al usuario el nombre de un personaje y, si existe en la lista,
-    lo elimina.
+    Pide al usuario el nombre de un personaje y lo elimina de la lista
+    si existe.
 
-    Parámetro: personajes (lista de diccionarios) con todos los personajes.
+    Parametro:
+    personajes (list): lista de diccionarios con los personajes.
 
-    No devuelve nada. Elimina el personaje directamente de la lista
-    que se le pasó por parámetro.
+    No devuelve nada. Modifica directamente la lista recibida.
     """
 
     nombre_buscar = input("Ingrese el nombre del personaje a eliminar: ")
 
-    encontrado = False
-
-    personaje_a_eliminar = None
+    eliminado = False
 
     for personaje in personajes:
 
-        if encontrado == False and personaje["nombre"].lower() == nombre_buscar.lower():
+        if personaje["nombre"].lower() == nombre_buscar.lower():
 
-            encontrado = True
+            personajes.remove(personaje)
 
-            personaje_a_eliminar = personaje
+            eliminado = True
 
-    if encontrado == True:
+            break
 
-        personajes.remove(personaje_a_eliminar)
+    if eliminado == True:
 
         print("Personaje eliminado correctamente")
 
@@ -206,17 +224,18 @@ def ordenar_personajes(personajes: list) -> None:
 
 def mayor_tecnicas(personajes: list) -> None:
     """
-    Busca, dentro de la lista de personajes, cuál es el que tiene
-    más técnicas registradas y muestra sus datos.
+    Busca el personaje que tiene mayor cantidad de técnicas
+    dentro de la lista y muestra sus datos.
 
-    Parámetro: personajes (lista de diccionarios) con todos los personajes.
+    Parámetro:
+    personajes (list): lista de diccionarios con personajes.
 
-    No devuelve nada, solo imprime los datos del personaje encontrado.
+    No devuelve nada, solo muestra el resultado.
     """
 
-    personaje_mayor = None
+    personaje_mayor = personajes[0]
 
-    cantidad_mayor = 0
+    cantidad_mayor = len(personajes[0]["tecnicas"])
 
     for personaje in personajes:
 
@@ -228,52 +247,51 @@ def mayor_tecnicas(personajes: list) -> None:
 
             personaje_mayor = personaje
 
-    if personaje_mayor != None:
 
-        print("----------------------")
-        print("Personaje con más técnicas")
+    print("----------------------")
+    print("Personaje con más técnicas")
 
-        print("Nombre:", personaje_mayor["nombre"])
-        print("Raza:", personaje_mayor["raza"])
-        print("Nivel de poder:", personaje_mayor["nivel_poder"])
-        print("Cantidad de técnicas:", cantidad_mayor)
+    print("Nombre:", personaje_mayor["nombre"])
+    print("Raza:", personaje_mayor["raza"])
+    print("Nivel de poder:", personaje_mayor["nivel_poder"])
+    print("Cantidad de técnicas:", cantidad_mayor)
 
     return None
 
 
 def menor_transformaciones(personajes: list) -> None:
     """
-    Busca, dentro de la lista de personajes, cuál es el que tiene
-    menos transformaciones registradas y muestra sus datos.
+    Busca el personaje que tiene menor cantidad de transformaciones
+    dentro de la lista y muestra sus datos.
 
-    Parámetro: personajes (lista de diccionarios) con todos los personajes.
+    Parámetro:
+    personajes (list): lista de diccionarios con personajes.
 
-    No devuelve nada, solo imprime los datos del personaje encontrado.
+    No devuelve nada, solo muestra el resultado.
     """
 
-    personaje_menor = None
+    personaje_menor = personajes[0]
 
-    cantidad_menor = None
+    cantidad_menor = len(personajes[0]["transformaciones"])
 
     for personaje in personajes:
 
         cantidad_transformaciones = len(personaje["transformaciones"])
 
-        if cantidad_menor == None or cantidad_transformaciones < cantidad_menor:
+        if cantidad_transformaciones < cantidad_menor:
 
             cantidad_menor = cantidad_transformaciones
 
             personaje_menor = personaje
 
-    if personaje_menor != None:
 
-        print("----------------------")
-        print("Personaje con menos transformaciones")
+    print("----------------------")
+    print("Personaje con menos transformaciones")
 
-        print("Nombre:", personaje_menor["nombre"])
-        print("Raza:", personaje_menor["raza"])
-        print("Nivel de poder:", personaje_menor["nivel_poder"])
-        print("Cantidad de transformaciones:", cantidad_menor)
+    print("Nombre:", personaje_menor["nombre"])
+    print("Raza:", personaje_menor["raza"])
+    print("Nivel de poder:", personaje_menor["nivel_poder"])
+    print("Cantidad de transformaciones:", cantidad_menor)
 
     return None
 
